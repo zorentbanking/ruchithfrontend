@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -7,12 +8,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./register.css'],
   standalone: false
 })
-// MUST be RegisterComponent to match your AppModule
 export class RegisterComponent implements OnInit {
-  // MUST define this property for the HTML to see it
   registerForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private router: Router) { }
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -22,13 +21,22 @@ export class RegisterComponent implements OnInit {
       dateOfBirth: ['', Validators.required],
       address: ['', Validators.required],
       username: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(8)]]
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$')
+        ]
+      ]
     });
   }
 
   onSubmit(): void {
     if (this.registerForm.valid) {
-      console.log('Registration Data:', this.registerForm.value);
+      this.router.navigate(['/login']);
+    } else {
+      this.registerForm.markAllAsTouched();
     }
   }
 }

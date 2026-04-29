@@ -1,0 +1,43 @@
+<div class="container py-5 text-light">
+  <div class="card zorent-main-card rounded-4 border-0 mx-auto zorent-form-container">
+    <div class="card-body p-5">
+      <div class="d-flex align-items-center mb-4">
+        <div class="zorent-icon-circle me-3">
+          <span class="fs-4">💸</span>
+        </div>
+        <h3 class="fw-bold text-white mb-0">Transfer Funds</h3>
+      </div>
+      <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
+        <div class="mb-4">
+          <label class="form-label zorent-text-muted small fw-semibold">From Account</label>
+          <select class="form-select zorent-input py-2" formControlName="fromAccount">
+            <option value="" disabled selected>Select Source Account</option>
+            <option *ngFor="let acc of myAccounts" [value]="acc.id">
+              {{ acc.accountType }} - {{ acc.accountNumber }} (Avail: {{ acc.balance | currency:'INR' }})
+            </option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label zorent-text-muted small fw-semibold">To Account Number</label>
+          <input type="text" class="form-control zorent-input py-2" formControlName="toAccount" placeholder="Enter 10-digit account number">
+          <div *ngIf="transferForm.get('toAccount')?.errors?.['pattern'] && transferForm.get('toAccount')?.touched" class="text-danger mt-1 small">
+            Please enter a valid 10-digit account number.
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label zorent-text-muted small fw-semibold">Amount (INR)</label>
+          <input type="number" class="form-control zorent-input py-2" formControlName="amount" placeholder="0.00">
+          <div *ngIf="transferForm.get('amount')?.errors?.['max'] && transferForm.get('amount')?.touched" class="text-danger mt-1 small">
+            Insufficient funds. Maximum available is {{ selectedAccountBalance | currency:'INR' }}.
+          </div>
+          <div *ngIf="transferForm.get('amount')?.errors?.['min'] && transferForm.get('amount')?.touched" class="text-danger mt-1 small">
+            Amount must be greater than 0.
+          </div>
+        </div>
+        <button type="submit" class="btn zorent-btn-accent w-100 py-3 rounded-pill mt-2 fw-bold" [disabled]="transferForm.invalid">
+          Secure Transfer &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,43 +1,73 @@
-<div class="auth-container d-flex align-items-center justify-content-center py-5">
-  <div class="card register-card shadow-lg p-4">
-    <h3 class="fw-bold mb-4">Open New Account</h3>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Full Name</label>
-          <input type="text" class="form-control" formControlName="fullName">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Email Address</label>
-          <input type="email" class="form-control" formControlName="email">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Phone</label>
-          <input type="text" class="form-control" formControlName="phone">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Date of Birth</label>
-          <input type="date" class="form-control" formControlName="dateOfBirth">
-        </div>
-        <div class="col-12">
-          <label class="form-label small fw-bold">Residential Address</label>
-          <textarea class="form-control" formControlName="address" rows="2"></textarea>
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Username</label>
-          <input type="text" class="form-control" formControlName="username">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-bold">Password</label>
-          <input type="password" class="form-control" formControlName="password">
-          <div *ngIf="registerForm.get('password')?.errors?.['pattern']" class="text-danger tiny-text">
-            Needs Uppercase, Lowercase, Number & Symbol
+<div class="zorent-auth-wrapper d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+
+        <div class="text-center mb-4">
+          <div class="d-flex align-items-center justify-content-center mb-2">
+            <div class="zorent-logo-box me-2 fw-bold">Z</div>
+            <h3 class="fw-bold mb-0 text-white letter-spacing-1">Zorent</h3>
           </div>
+          <p class="zorent-text-muted">Start your secure financial journey today.</p>
         </div>
+
+        <div class="card zorent-auth-card border-0 p-4 p-md-5 rounded-4 shadow-lg">
+          <h4 class="text-white fw-bold mb-4 zorent-title">Open New <span class="zorent-text-accent">Account</span></h4>
+
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3 mb-4">
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Full Name</label>
+                <input type="text" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="fullName" placeholder="John Doe">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Email Address</label>
+                <input type="email" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="email" placeholder="john@example.com">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Phone Number</label>
+                <input type="text" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="phone" placeholder="+91 00000 00000">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Date of Birth</label>
+                <input type="date" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="dateOfBirth">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label zorent-text-muted small fw-semibold">Residential Address</label>
+                <textarea class="form-control zorent-input py-2 px-3 rounded-3" formControlName="address" rows="2" placeholder="Enter your full address"></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Choose Username</label>
+                <input type="text" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="username" placeholder="johndoe99">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label zorent-text-muted small fw-semibold">Secure Password</label>
+                <input type="password" class="form-control zorent-input py-2 px-3 rounded-3" formControlName="password" placeholder="Min 8 chars, 1 Symbol">
+                <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('pattern')" class="text-danger mt-1" style="font-size: 0.75rem;">
+                  Requires uppercase, lowercase, number & symbol.
+                </div>
+              </div>
+
+            </div>
+
+            <button type="submit" class="btn zorent-btn-accent w-100 py-3 fw-bold rounded-pill mb-4 fs-6" [disabled]="registerForm.invalid">
+              Create Account &rarr;
+            </button>
+
+            <div class="text-center small zorent-text-muted">
+              Already have an account? <a routerLink="/login" class="text-white text-decoration-none fw-semibold zorent-hover-accent">Log in here</a>
+            </div>
+          </form>
+        </div>
+
       </div>
-      <button type="submit" class="btn btn-dark w-100 mt-4 py-2 fw-bold" [disabled]="registerForm.invalid">
-        Register Account
-      </button>
-    </form>
+    </div>
   </div>
 </div>

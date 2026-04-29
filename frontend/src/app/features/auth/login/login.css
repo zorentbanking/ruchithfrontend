@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+.zorent-login-wrapper {
+  min-height: 100vh;
+  background-color: #070e17;
+  background-image: radial-gradient(circle at 10% 20%, rgba(0, 230, 118, 0.05) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(44, 83, 100, 0.1) 0%, transparent 40%);
+}
+
+.text-gradient-accent {
+  background: linear-gradient(to right, #ffffff, #00e676);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zorent-brand-mark {
+  width: 40px;
+  height: 40px;
+  background: #00e676;
+  color: #070e17;
+  font-weight: 800;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+
+.zorent-simple-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zorent-shield-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 230, 118, 0.1);
+  color: #00e676;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zorent-text-accent {
+  color: #00e676;
+}
+
+.zorent-text-muted {
+  color: #8b9bb4;
+}
+
+.zorent-login-card {
+  background: linear-gradient(145deg, #0b1521 0%, #111e2e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.zorent-input {
+  background-color: #070e17;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+  .zorent-input::placeholder {
+    color: #4a5a75;
+  }
+
+  .zorent-input:focus {
+    background-color: #070e17;
+    border-color: #00e676;
+    box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.1);
+    color: #ffffff;
+  }
+
+.zorent-checkbox {
+  background-color: transparent;
+  border-color: #4a5a75;
+  cursor: pointer;
+}
+
+  .zorent-checkbox:checked {
+    background-color: #00e676;
+    border-color: #00e676;
+  }
+
+.zorent-btn-accent {
+  background-color: #00e676;
+  color: #070e17;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+  .zorent-btn-accent:hover:not(:disabled) {
+    background-color: #00c765;
+    color: #070e17;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 230, 118, 0.2);
+  }
+
+  .zorent-btn-accent:disabled {
+    background-color: #111e2e;
+    color: #4a5a75;
+  }
+
+.zorent-hover-accent {
+  transition: color 0.2s ease;
+}
+
+  .zorent-hover-accent:hover {
+    color: #00e676 !important;
+  }

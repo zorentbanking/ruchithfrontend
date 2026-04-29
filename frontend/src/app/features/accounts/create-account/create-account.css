@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  background-color: #070e17;
+  min-height: 100vh;
+}
+
+.zorent-form-container {
+  max-width: 600px;
+}
+
+.zorent-main-card {
+  background: linear-gradient(135deg, #0b1521 0%, #111e2e 100%);
+  box-shadow: 0 0 30px rgba(0, 230, 118, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.zorent-text-muted {
+  color: #8b9bb4;
+}
+
+.zorent-input {
+  background-color: #0b1521;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+  .zorent-input:focus {
+    background-color: #111e2e;
+    border-color: #00e676;
+    box-shadow: none;
+    color: #ffffff;
+  }
+
+.zorent-btn-accent {
+  background-color: #00e676;
+  color: #070e17;
+  border: none;
+  font-weight: bold;
+}
+
+  .zorent-btn-accent:hover:not(:disabled) {
+    background-color: #00c765;
+    color: #070e17;
+  }
+
+  .zorent-btn-accent:disabled {
+    background-color: #111e2e;
+    color: #8b9bb4;
+  }

@@ -1,44 +1,48 @@
-<div class="container mt-5">
-  <!-- FR-DASH-03: Consolidated Net Worth Banner -->
-  <div class="net-worth-banner p-4 mb-5 rounded-4 shadow-sm text-white">
-    <div class="row align-items-center">
-      <div class="col-md-8">
-        <h5 class="text-uppercase opacity-75 fw-bold mb-1">Total Net Worth</h5>
-        <h1 class="display-4 fw-bold">{{ netWorth | currency }}</h1>
-      </div>
-      <div class="col-md-4 text-md-end">
-        <button class="btn btn-light btn-lg fw-bold rounded-pill px-4">
-          <i class="bi bi-plus-circle me-2"></i>New Account
-        </button>
-      </div>
+<div class="container py-5 text-light">
+  <div class="card zorent-main-card rounded-4 border-0 mb-5">
+    <div class="card-body p-5">
+      <h5 class="text-uppercase zorent-text-muted fw-semibold mb-2">Total Net Worth</h5>
+      <h1 class="display-3 fw-bold mb-0 text-white">{{ netWorth | currency:'INR' }}</h1>
     </div>
   </div>
 
-  <h3 class="mb-4 fw-bold text-dark">Your Accounts</h3>
-
-  <!-- FR-DASH-01: Display all accounts -->
-  <div class="row g-4">
-    <div class="col-md-6 col-lg-4" *ngFor="let acc of accounts">
-      <div class="card h-100 border-0 shadow-sm account-card">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-3">
-            <span class="badge rounded-pill bg-primary-soft text-primary px-3 py-2">
-              {{ acc.accountType }}
-            </span>
-            <span class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>{{ acc.status }}</span>
-          </div>
-          <h6 class="text-muted mb-1">Account Number</h6>
-          <h5 class="fw-bold mb-4">{{ acc.accountNumber }}</h5>
-
-          <h6 class="text-muted mb-1">Available Balance</h6>
-          <h3 class="fw-bold text-dark">{{ acc.balance | currency }}</h3>
-        </div>
-        <!-- FR-DASH-04: Quick Action Links -->
-        <div class="card-footer bg-transparent border-0 p-4 pt-0 d-flex gap-2">
-          <button class="btn btn-outline-dark flex-grow-1">Transactions</button>
-          <button class="btn btn-primary flex-grow-1">Transfer</button>
-        </div>
-      </div>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold text-white mb-0">Account Portfolio</h3>
+    <div class="d-flex gap-3">
+      <button class="btn zorent-btn-outline rounded-pill px-4 fw-bold" routerLink="/transactions">Transaction History</button>
+      <button class="btn zorent-btn-accent rounded-pill px-4 fw-bold" routerLink="/create-account">+ Open New Account</button>
     </div>
   </div>
+
+
+
+  
 </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4" *ngFor="let acc of accounts">
+        <div class="card h-100 border-0 zorent-account-card">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between mb-4">
+              <span class="badge rounded-pill zorent-badge">{{ acc.accountType }}</span>
+              <span class="zorent-text-accent small fw-bold">{{ acc.status }}</span>
+            </div>
+            <p class="zorent-text-muted small mb-1">Account Number</p>
+            <h5 class="fw-bold mb-4 text-white">{{ acc.accountNumber }}</h5>
+            <p class="zorent-text-muted small mb-1">Available Balance</p>
+            <h2 class="fw-bold mb-0 text-white">{{ acc.balance | currency:'INR' }}</h2>
+          </div>
+          <div class="card-footer bg-transparent border-0 p-4 pt-0">
+            <div class="row g-2">
+              <div class="col-6">
+                <button class="btn zorent-btn-outline btn-sm w-100 rounded-pill">Statement</button>
+              </div>
+              <div class="col-6">
+                <button class="btn zorent-btn-accent btn-sm w-100 rounded-pill" routerLink="/transfer">Transfer</button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
