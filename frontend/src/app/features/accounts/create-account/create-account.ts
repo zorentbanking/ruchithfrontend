@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-create-account',
+  selector: 'app-create-account', 
   templateUrl: './create-account.html',
   styleUrls: ['./create-account.css'],
   standalone: false

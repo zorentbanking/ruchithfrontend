@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiUrl = 'https://localhost:7000/api/auth'; // Replace with your .NET API URL
+  private apiUrl = 'https://localhost:7000/api/auth'; 
 
   constructor(private http: HttpClient) { }
 
