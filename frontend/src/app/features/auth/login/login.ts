@@ -21,10 +21,12 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       this.authService.login(this.loginForm.value).subscribe({
         next: (response) => {
+          this.authService.setLoginStatus(true);
           localStorage.setItem('token', response);
           this.router.navigate(['/dashboard']);
         },
         error: (err) => {
+          console.error('Authentication error:', err);
           alert('Login failed. Please check your credentials.');
         }
       });

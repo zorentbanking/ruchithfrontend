@@ -1,59 +1,73 @@
 :host {
   display: block;
-  background-color: #070e17;
+  background-color: #f8f9fa;
   min-height: 100vh;
+  color: #1a1a1b;
 }
 
 .zorent-main-card {
-  background: linear-gradient(135deg,#0b1521 0%,#111e2e 100%);
-  box-shadow: 0 0 30px rgba(0,230,118,0.05);
-  border: 1px solid rgba(255,255,255,0.05) !important;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 12px;
+  padding: 2rem;
+  transition: box-shadow 0.3s ease;
 }
 
+  .zorent-main-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
 .zorent-account-card {
-  background-color: #0b1521;
+  background-color: #ffffff;
   border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.05) !important;
-  transition: transform 0.2s ease,box-shadow 0.2s ease;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
   .zorent-account-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1) !important;
+    border-color: #00e676 !important; 
   }
 
 .zorent-text-muted {
-  color: #8b9bb4;
+  color: #6c757d; 
 }
 
 .zorent-text-accent {
-  color: #00e676;
+  color: #007bff; 
 }
 
 .zorent-badge {
-  background-color: rgba(0,230,118,0.1);
-  color: #00e676;
+  background-color: rgba(0, 230, 118, 0.1);
+  color: #00c853;
+  font-weight: 600;
+  padding: 4px 12px;
 }
 
 .zorent-btn-accent {
-  background-color: #00e676;
-  color: #070e17;
+  background-color: #1a5c8b; 
+  color: #ffffff;
   border: none;
   font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.1s active;
 }
 
   .zorent-btn-accent:hover {
-    background-color: #00c765;
-    color: #070e17;
+    background-color: #144a70;
+    box-shadow: 0 4px 8px rgba(26, 92, 139, 0.3);
   }
-
 .zorent-btn-outline {
   background-color: transparent;
-  color: #8b9bb4;
-  border: 1px solid #8b9bb4;
+  color: #1a5c8b;
+  border: 1px solid #1a5c8b;
+  transition: all 0.3s ease;
 }
 
   .zorent-btn-outline:hover {
-    background-color: rgba(139,155,180,0.1);
+    background-color: #1a5c8b;
     color: #ffffff;
   }

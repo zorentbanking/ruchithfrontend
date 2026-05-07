@@ -4,92 +4,110 @@
 
 .zorent-auth-wrapper {
   min-height: 100vh;
-  background-color: #070e17;
-  background-image: radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.05) 0%, transparent 50%), radial-gradient(circle at 85% 85%, rgba(44, 83, 100, 0.1) 0%, transparent 40%);
+  background-color: #f1f5f9; 
+  font-family: 'Inter', sans-serif;
 }
 
-.letter-spacing-1 {
-  letter-spacing: 1px;
-}
-
-.zorent-title {
-  letter-spacing: -0.5px;
-}
-
-.zorent-logo-box {
-  background-color: #00e676;
-  color: #070e17;
-  width: 32px;
-  height: 32px;
+.zorent-logo-container {
+  width: 55px; 
+  height: 55px;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  font-size: 1.2rem;
+  border-radius: 14px;
+  padding: 8px;
 }
 
-.zorent-text-accent {
-  color: #00e676;
+.zorent-main-logo {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
-.zorent-text-muted {
-  color: #8b9bb4;
+.encryption-container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 110, 118, 0.1);
+  animation: float-box 4s infinite ease-in-out;
 }
 
-.zorent-auth-card {
-  background: linear-gradient(145deg, #0b1521 0%, #111e2e 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05) !important;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+.shield-orb {
+  color: #006e76;
+  background: rgba(0, 110, 118, 0.08);
+  padding: 10px;
+  border-radius: 50%;
 }
 
-.zorent-input {
-  background-color: #070e17;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  transition: all 0.3s ease;
+.pulse-animation {
+  animation: banking-pulse 2.5s infinite;
 }
-
-  .zorent-input::placeholder {
-    color: #4a5a75;
+@keyframes float-box {
+  0%, 100% {
+    transform: translateY(0);
   }
 
-  .zorent-input:focus {
-    background-color: #070e17;
-    border-color: #00e676;
-    box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.1);
-    color: #ffffff;
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.zorent-draw-line-target {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+  .zorent-draw-line-target::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #006e76;
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
-/* Fix for date input icon in dark mode */
-::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-  opacity: 0.5;
-  cursor: pointer;
-}
+  .zorent-draw-line-target:hover::after {
+    width: 100%;
+  }
 
 .zorent-btn-accent {
-  background-color: #00e676;
-  color: #070e17;
+  background: linear-gradient(135deg, #0f172a 0%,#144a70 100%);
+  color: white;
   border: none;
   transition: all 0.3s ease;
 }
 
   .zorent-btn-accent:hover:not(:disabled) {
-    background-color: #00c765;
-    color: #070e17;
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0, 230, 118, 0.2);
+    box-shadow: 0 8px 15px rgba(0, 110, 118, 0.2);
+    filter: brightness(1.1);
   }
 
-  .zorent-btn-accent:disabled {
-    background-color: #111e2e;
-    color: #4a5a75;
-  }
-
-.zorent-hover-accent {
-  transition: color 0.2s ease;
+.zorent-auth-card {
+  background-color: #f8fafc;
+  border: 1px solid rgba(0, 110, 118, 0.08) !important;
+  transition: transform 0.4s ease;
 }
 
-  .zorent-hover-accent:hover {
-    color: #00e676 !important;
+  .zorent-auth-card:hover {
+    transform: translateY(-10px);
   }
+
+.zorent-input.is-invalid {
+  border-color: #dc3545 !important;
+  background-color: #fff1f2;
+}
+
+.error-msg {
+  color: #dc3545;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.zorent-text-accent {
+  color: #006e76;
+}

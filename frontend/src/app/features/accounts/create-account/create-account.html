@@ -1,10 +1,11 @@
-<div class="container py-5 text-light">
+<div class="container py-5 text-dark">
   <div class="card zorent-main-card rounded-4 border-0 mx-auto zorent-form-container">
     <div class="card-body p-5">
-      <h3 class="fw-bold text-white mb-4">Open New Account</h3>
+      <h3 class="fw-bold mb-4 text-dark">Open New Account</h3>
+
       <form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
         <div class="mb-4">
-          <label class="form-label zorent-text-muted small">Account Type</label>
+          <label class="form-label zorent-text-muted small fw-bold">Account Type</label>
           <select class="form-select zorent-input" formControlName="accountType">
             <option value="" disabled selected>Select Account Type</option>
             <option value="Savings">Savings Account</option>
@@ -13,15 +14,17 @@
             <option value="RecurringDeposit">Recurring Deposit</option>
           </select>
         </div>
+
         <div class="mb-4">
-          <label class="form-label zorent-text-muted small">Initial Deposit (INR)</label>
-          <input type="number" class="form-control zorent-input" formControlName="initialDeposit">
+          <label class="form-label zorent-text-muted small fw-bold">Initial Deposit (INR)</label>
+          <input type="number" class="form-control zorent-input" formControlName="initialDeposit" placeholder="Enter amount">
           <div *ngIf="accountForm.get('initialDeposit')?.errors?.['min'] && accountForm.get('initialDeposit')?.touched" class="text-danger mt-2 small">
             Minimum deposit required is ₹{{ minDeposit }}
           </div>
         </div>
-        <button type="submit" class="btn zorent-btn-accent w-100 py-2 rounded-pill mt-3" [disabled]="accountForm.invalid">
-          Confirm & Create Account
+
+        <button type="submit" class="btn zorent-btn-accent w-100 rounded-pill mt-3" [disabled]="accountForm.invalid">
+          Confirm & Create Account →
         </button>
       </form>
     </div>

@@ -26,6 +26,7 @@ export class RegisterComponent implements OnInit {
     if (this.registerForm.valid) {
       this.authService.register(this.registerForm.value).subscribe({
         next: (response) => {
+          console.log('Registration successful', response);
           this.router.navigate(['/login']);
         },
         error: (err) => {
